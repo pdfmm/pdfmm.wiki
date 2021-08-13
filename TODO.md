@@ -1,0 +1,26 @@
+Short term:
+- PdfElement-> PdfDictionaryElement, PdfArrayElement that have GetDictionary(), GetArray()
+- Evaluate renaming PdfObject::GetOwner() -> GetParent()
+- Evaluate renaming PdfOwnedObject::GetOwner() -> GetParent()
+
+1.0:
+
+- Refactor PdfField;
+- Refactor PdfInputDevice: should merge with PdfOutputDevice
+- PdfContents: create on demand /Contents. First create a single stream, after array
+- Use unique_ptr/shared_ptr where possibile (PdfField), use shared_ptr in PdfIndirectObjectList????
+- Revision PdfWriteFlags
+- Check doxygen doc
+- FontManager could use unique_ptr or shared_ptr?
+- Clean PdfError, remove wchar_t
+- Remove printf, snprintf
+- Remove PdfLocaleImbue
+- PdfRect should avoid normalization
+
+After 1.0:
+- Add backtrace: https://github.com/boostorg/stacktrace
+- Fix PdfIndirectObjectList::RenumberObjects
+- Check functioning of garbage collection
+- Check working of linearization
+- Option to unfold Unicode ligatures to separate codepoints during encoded -> utf8 conversion
+- Option to convert Unicode ligatures <-> separate codepoints when drawing strings/converting to encoded
